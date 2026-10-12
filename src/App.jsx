@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AudioLines, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, Download, FileAudio, FileText, GraduationCap, LayoutDashboard, Mic, Pause, Play, Plus, Scissors, Search, Send, ShieldCheck, Smartphone, Square, Users, X } from 'lucide-react';
+import { AudioLines, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, Download, FileAudio, FileText, GraduationCap, LayoutDashboard, Mic, Pause, Play, Plus, Scissors, Search, Send, ShieldCheck, Smartphone, Square, Users, X, LogOut } from 'lucide-react';
+import Login from './Login';
 
 const KEY = 'classflow-lessons-v1';
+const AUTH_KEY = 'classflow-auth-v1';
 const seed = [
   { id: 'demo-1', title: 'Fractions: Parts of a Whole', className: 'Class 5', subject: 'Mathematics', topic: 'Fractions', teacher: 'Ms. Ananya', date: new Date().toISOString().slice(0,10), period: '1', start: '09:00', end: '09:40', duration: '00:32', transcript: 'Today we are learning about fractions. A fraction represents a part of a whole. If we divide a pizza into four equal pieces and take one piece, we have one-fourth.', status: 'admin', notes: '', audioName: '' },
   { id: 'demo-2', title: 'Parts of a Plant', className: 'Class 5', subject: 'Science', topic: 'Parts of a Plant', teacher: 'Mr. Rahul', date: new Date().toISOString().slice(0,10), period: '2', start: '09:40', end: '10:20', duration: '00:25', transcript: 'A plant has roots, a stem, leaves, flowers and sometimes fruits. Roots absorb water and minerals from the soil.', status: 'published', notes: 'Approved for student revision.', audioName: '' },
@@ -19,7 +21,7 @@ function loadLessons() {
 }
 function timeNow() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
-export default function App() {
+function Dashboard({ currentUser, onLogout }) {
   const [role, setRole] = useState('Teacher');
   const [lessons, setLessons] = useState(loadLessons);
   const [activeId, setActiveId] = useState('demo-1');
@@ -35,6 +37,8 @@ export default function App() {
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
   const lessonsRef = useRef(lessons);
+
+
   useEffect(() => { lessonsRef.current = lessons; localStorage.setItem(KEY, JSON.stringify(lessons)); }, [lessons]);
   useEffect(() => () => { if (timerRef.current) clearInterval(timerRef.current); if (mediaRef.current?.state === 'recording') mediaRef.current.stop(); Object.values(audioUrls).forEach(URL.revokeObjectURL); }, []);
 
@@ -98,7 +102,7 @@ export default function App() {
       <button className="nav-item" onClick={() => setRole('Administration')}><Scissors size={18}/> Administration</button>
       <button className="nav-item" onClick={() => setRole('Academic reviewer')}><ShieldCheck size={18}/> Academic approval</button>
       <button className="nav-item" onClick={() => setRole('Student')}><Smartphone size={18}/> Student revision</button>
-      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><strong>Prototype mode</strong><p>Local demo data only. No lessons are uploaded to a school server.</p></div><div className="user-mini"><div className="avatar">CF</div><div><strong>Demo user</strong><span>Local workspace</span></div><span className="more">•••</span></div></div>
+      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><strong>Prototype mode</strong><p>Local demo data only. No lessons are uploaded to a school server.</p></div><div className="user-mini"><div className="avatar">{currentUser.charAt(0).toUpperCase()}</div><div><strong>{currentUser}</strong><span>Active session</span></div><button type="button" className="logout-btn" onClick={onLogout} title="Logout"><LogOut size={16}/></button></div></div>
     </aside>
     <main className="main-area">
       <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <strong>Dashboard</strong></div><div className="top-actions"><span className="date-label"><Clock3 size={15}/> {new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><label className="role-switch"><Users size={16}/><select value={role} onChange={e=>setRole(e.target.value)} aria-label="Demo role"><option>Teacher</option><option>Administration</option><option>Academic reviewer</option><option>Student</option></select></label><div className="avatar top-avatar">CF</div></div></header>
@@ -134,5 +138,32 @@ export default function App() {
     {showNew&&<div className="modal-backdrop" onClick={()=>setShowNew(false)}><form className="modal" onSubmit={createLesson} onClick={e=>e.stopPropagation()}><div className="modal-head"><div><h2>Create a lesson</h2><p>Set the class and period before recording.</p></div><button type="button" className="icon-button" onClick={()=>setShowNew(false)}><X size={18}/></button></div><label>Lesson topic<input required autoFocus value={newLesson.topic} onChange={e=>setNewLesson({...newLesson,topic:e.target.value})} placeholder="e.g. Fractions"/></label><div className="form-grid"><label>Class<select value={newLesson.className} onChange={e=>setNewLesson({...newLesson,className:e.target.value})}><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></select></label><label>Subject<select value={newLesson.subject} onChange={e=>setNewLesson({...newLesson,subject:e.target.value})}><option>Mathematics</option><option>Science</option><option>English</option><option>Social Studies</option><option>Marathi</option><option>Hindi</option></select></label><label>Period<select value={newLesson.period} onChange={e=>setNewLesson({...newLesson,period:e.target.value})}>{[1,2,3,4,5,6,7,8].map(n=><option key={n}>{n}</option>)}</select></label><label>Teacher<input value={newLesson.teacher} onChange={e=>setNewLesson({...newLesson,teacher:e.target.value})}/></label><label>Start time<input type="time" value={newLesson.start} onChange={e=>setNewLesson({...newLesson,start:e.target.value})}/></label><label>End time<input type="time" value={newLesson.end} onChange={e=>setNewLesson({...newLesson,end:e.target.value})}/></label></div><div className="modal-actions"><button type="button" className="secondary-btn" onClick={()=>setShowNew(false)}>Cancel</button><button type="submit" className="primary-btn"><Plus size={16}/> Create lesson</button></div></form></div>}
   </div>;
 }
+
+export default function App() {
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return localStorage.getItem(AUTH_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+
+  function handleLogin(username) {
+    setCurrentUser(username);
+    localStorage.setItem(AUTH_KEY, username);
+  }
+
+  function handleLogout() {
+    setCurrentUser('');
+    localStorage.removeItem(AUTH_KEY);
+  }
+
+  if (!currentUser) {
+    return <Login onLogin={handleLogin} />;
+  }
+
+  return <Dashboard currentUser={currentUser} onLogout={handleLogout} />;
+}
+
 function Stat({icon,label,value,tone,caption}) { return <div className="stat-card"><div className={`stat-icon ${tone}`}>{icon}</div><div className="stat-content"><span>{label}</span><strong>{value}</strong><small>{caption}</small></div><div className={`stat-spark ${tone}`}>↗</div></div>; }
 function Meta({label,value}) { return <div className="meta-item"><span>{label}</span><strong>{value||'—'}</strong></div>; }
