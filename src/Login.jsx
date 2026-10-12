@@ -35,8 +35,7 @@ export default function Login({ onLogin }) {
             <div className="logo-mark">
               <span>🎓</span>
             </div>
-            <h1>ClassFlow</h1>
-            <p>AI Teaching Assistant</p>
+            <h1>AI Teaching Assistant</h1>
           </div>
 
           <form onSubmit={handleSubmit} className="login-form">
@@ -56,10 +55,12 @@ export default function Login({ onLogin }) {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="UserName"
+                  placeholder="Username"
                   required
                   disabled={loading}
-                  autoFocus
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
                 />
               </div>
             </div>
@@ -76,6 +77,7 @@ export default function Login({ onLogin }) {
                   placeholder="••••••••••••••"
                   required
                   disabled={loading}
+                  autoComplete="current-password"
                 />
                 <button
                   type="button"
@@ -107,28 +109,46 @@ export default function Login({ onLogin }) {
 
           <div className="login-footer">
             <p>Demo credentials:</p>
-            <code>Username: Demo</code>
+            <code>Username: demo</code>
             <code>Password: Demo#123</code>
           </div>
         </div>
+        <aside className="login-side">
+          <div className="qr-section">
+            <div className="qr-code">
+              <img
+                src="/QR_ai_teaching_assistent.png"
+                alt="Scan to access AI Teaching Assistant"
+                onError={(event) => {
+                  event.currentTarget.closest('.qr-section').hidden = true;
+                }}
+              />
+            </div>
+            <h3>Scan to Access AI Teaching Assistant</h3>
+            <p>
+              Scan this QR code with your phone to quickly access
+              your AI Teaching Assistant dashboard.
+            </p>
+          </div>
 
-        <div className="login-features">
-          <div className="feature-item">
-            <span className="feature-icon">📚</span>
-            <h3>Learn Better</h3>
-            <p>Access curated lessons anytime</p>
+          <div className="login-features">
+            <div className="feature-item">
+              <span className="feature-icon">📚</span>
+              <h3>Learn Better</h3>
+              <p>Access curated lessons anytime</p>
+            </div>
+            <div className="feature-item">
+              <span className="feature-icon">🎤</span>
+              <h3>Record Lessons</h3>
+              <p>Teacher voice capture & transcription</p>
+            </div>
+            <div className="feature-item">
+              <span className="feature-icon">✅</span>
+              <h3>Smart Review</h3>
+              <p>Multi-stage approval workflow</p>
+            </div>
           </div>
-          <div className="feature-item">
-            <span className="feature-icon">🎤</span>
-            <h3>Record Lessons</h3>
-            <p>Teacher voice capture & transcription</p>
-          </div>
-          <div className="feature-item">
-            <span className="feature-icon">✅</span>
-            <h3>Smart Review</h3>
-            <p>Multi-stage approval workflow</p>
-          </div>
-        </div>
+        </aside>
       </div>
     </div>
   );
