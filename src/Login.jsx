@@ -14,10 +14,10 @@ export default function Login({ onLogin }) {
     setLoading(true);
 
     setTimeout(() => {
-      if (username === 'RudranshSalame' && password === 'StudentOfClass#5') {
+      if ((username === 'RudranshSalame' && password === 'StudentOfClass#5') || (username === 'demo' && password === 'Demo#123')) {
         onLogin(username);
       } else {
-        setError('Invalid username or password. Try RudranshSalame / StudentOfClass#5');
+        setError('Invalid username or password.');
       }
       setLoading(false);
     }, 500);
@@ -56,7 +56,7 @@ export default function Login({ onLogin }) {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="RudranshSalame"
+                  placeholder="UserName"
                   required
                   disabled={loading}
                   autoFocus
@@ -107,8 +107,8 @@ export default function Login({ onLogin }) {
 
           <div className="login-footer">
             <p>Demo credentials:</p>
-            <code>Username: RudranshSalame</code>
-            <code>Password: StudentOfClass#5</code>
+            <code>Username: Demo</code>
+            <code>Password: Demo#123</code>
           </div>
         </div>
 
