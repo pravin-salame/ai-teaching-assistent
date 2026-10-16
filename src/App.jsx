@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioLines, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, Download, FileAudio, FileText, GraduationCap, Mic, Pause, Play, Plus, Scissors, Search, Send, ShieldCheck, Smartphone, Square, Users, X, LogOut, ChevronDown } from 'lucide-react';
-import Login, { Credits, QUOTE } from './Login';
+import Login, { Credits, QUOTE, SCHOOL_LOGO } from './Login';
 
 const KEY = 'classflow-lessons-v1';
 const AUTH_KEY = 'classflow-auth-v1';
@@ -35,6 +35,7 @@ function Dashboard({ currentUser, onLogout }) {
   const [query, setQuery] = useState('');
   const [showNew, setShowNew] = useState(false);
   const [photos, setPhotos] = useState(schoolPhotos);
+  const [logoFailed, setLogoFailed] = useState(false);
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [notice, setNotice] = useState('Demo mode is active. Changes are saved in this browser.');
@@ -105,19 +106,20 @@ function Dashboard({ currentUser, onLogout }) {
   useEffect(() => { const esc = e => e.key === 'Escape' && setShowNew(false); addEventListener('keydown', esc); return () => removeEventListener('keydown', esc); }, []);
   useEffect(() => { if (paused) return; const t = setInterval(() => setSlide(n => n + 1), 5000); return () => clearInterval(t); }, [paused]);
   const hour = new Date().getHours(), greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const nav = (r, icon, label) => <button data-tip={navTip[r]} className={`nav-item ${role === r ? 'active' : ''}`} onClick={() => setRole(r)} aria-current={role === r ? 'page' : undefined}>{icon} {label}</button>;
+  const navCount = { Teacher: lessons.filter(l => l.status === 'recorded' || l.status === 'changes').length, Administration: counts.review, 'Academic reviewer': counts.approval, Student: counts.published };
+  const nav = (r, icon, label) => <button data-tip={navTip[r]} className={`nav-item ${role === r ? 'active' : ''}`} onClick={() => setRole(r)} aria-current={role === r ? 'page' : undefined}><span className="nav-icon">{icon}</span><span className="nav-text">{label}<small>{navTip[r]}</small></span>{navCount[r] > 0 && <em className="nav-count">{navCount[r]}</em>}</button>;
   const mmss = n => `${String(Math.floor(n / 60)).padStart(2,'0')}:${String(n % 60).padStart(2,'0')}`;
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark"><AudioLines size={22}/></div><div><strong>AI Teaching Assistant</strong><span>Classroom workflow</span></div></div>
+      <div className="brand"><div className={`brand-mark ${logoFailed ? '' : 'has-logo'}`}>{logoFailed ? <AudioLines size={22}/> : <img src={SCHOOL_LOGO} alt="St Paul School logo" referrerPolicy="no-referrer" onError={() => setLogoFailed(true)}/>}</div><div><strong>AI Teaching Assistant</strong><span>Classroom workflow</span></div></div>
       <div className="school-pill" data-tip="Your school workspace is online"><GraduationCap size={17}/> St Paul School, Hudkeshwar, Nagpur <span className="live-dot"/></div>
       <div className="nav-caption">WORKSPACE</div>
       {nav('Teacher', <Mic size={18}/>, 'Record lesson')}
       {nav('Administration', <Scissors size={18}/>, 'Administration')}
       {nav('Academic reviewer', <ShieldCheck size={18}/>, 'Academic approval')}
       {nav('Student', <Smartphone size={18}/>, 'Student revision')}
-      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><strong>Prototype mode</strong><p>Local demo data only. No lessons are uploaded to a school server.</p></div><div className="user-mini"><div className="avatar" data-tip={`Signed in as ${currentUser}`}>{currentUser.charAt(0).toUpperCase()}</div><div><strong>{currentUser}</strong><span>Active session</span></div><button type="button" className="logout-btn" onClick={onLogout} data-tip="Log out"><LogOut size={16}/></button></div></div>
+      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><strong>How it works</strong><ol className="help-steps"><li>Teacher records</li><li>Admin edits</li><li>Reviewer approves</li><li>Students revise</li></ol><p>Demo data stays in this browser.</p></div><div className="user-mini"><div className="avatar" data-tip={`Signed in as ${currentUser}`}>{currentUser.charAt(0).toUpperCase()}</div><div><strong>{currentUser}</strong><span>Active session</span></div><button type="button" className="logout-btn" onClick={onLogout} data-tip="Log out"><LogOut size={16}/></button></div></div>
     </aside>
     <main className="main-area">
       <header className="topbar"><div className="breadcrumb"><span className="breadcrumb-root">Workspace</span><ChevronRight size={14}/> <strong>{role}</strong></div><div className="top-actions"><span className="date-label" data-tip="Today"><Clock3 size={15}/> {new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><label className="role-switch" data-tip="Switch role to preview each department"><Users size={16}/><span className="role-switch-label">Viewing as</span><select value={role} onChange={e=>setRole(e.target.value)} aria-label="Viewing as role"><option value="Teacher">👩‍🏫 Teacher</option><option value="Administration">🗂️ Administration</option><option value="Academic reviewer">✅ Academic reviewer</option><option value="Student">🎒 Student</option></select><ChevronDown size={15} className="role-switch-chevron"/></label><button type="button" className="mobile-logout-btn" onClick={onLogout} aria-label="Log out" data-tip="Log out"><LogOut size={16}/><span>Log out</span></button><div className="avatar top-avatar" data-tip={`Signed in as ${currentUser}`}>{currentUser.charAt(0).toUpperCase()}</div></div></header>

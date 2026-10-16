@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Eye, EyeOff, AlertCircle, MapPin, Award, Heart } from 'lucide-react';
 
+export const SCHOOL_LOGO = 'https://www.stpaulcollegenagpur.com/Content/Images/new-img/stpaulcollege-logo.png';
 export const QUOTE = 'Teach once, Learn anytime, Revise anywhere';
 
 export default function Login({ onLogin }) {
@@ -36,7 +37,7 @@ export default function Login({ onLogin }) {
         <div className="login-card">
           <div className="login-header">
             <div className="logo-mark">
-              {logoFailed ? <span>🎓</span> : <img src="https://www.stpaulcollegenagpur.com/Content/Images/new-img/stpaulcollege-logo.png" alt="St Paul School logo" referrerPolicy="no-referrer" onError={() => setLogoFailed(true)} />}
+              {logoFailed ? <span>🎓</span> : <img src={SCHOOL_LOGO} alt="St Paul School logo" referrerPolicy="no-referrer" onError={() => setLogoFailed(true)} />}
             </div>
             <h1>AI Teaching Assistant</h1>
             <p className="quote">“{QUOTE}”</p>
