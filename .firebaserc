@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "ai-teaching-assistant"
-  }
+    "default": "ai-teaching-assistant",
+    "staging": "ai-teaching-assistent"
+  },
+  "targets": {},
+  "etags": {}
 }

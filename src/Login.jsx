@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, AlertCircle, MapPin, Award, Sparkles, Heart } from 'lucide-react';
+
+export const QUOTE = 'Teach once, Learn anytime, Revise anywhere';
 
 export default function Login({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -7,6 +9,7 @@ export default function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -33,9 +36,10 @@ export default function Login({ onLogin }) {
         <div className="login-card">
           <div className="login-header">
             <div className="logo-mark">
-              <span>🎓</span>
+              {logoFailed ? <span>🎓</span> : <img src="https://www.stpaulcollegenagpur.com/Content/Images/new-img/stpaulcollege-logo.png" alt="St Paul School logo" referrerPolicy="no-referrer" onError={() => setLogoFailed(true)} />}
             </div>
             <h1>AI Teaching Assistant</h1>
+            <p className="quote">“{QUOTE}”</p>
           </div>
 
           <form onSubmit={handleSubmit} className="login-form">
@@ -51,6 +55,7 @@ export default function Login({ onLogin }) {
               <div className="input-wrapper">
                 <Mail size={16} className="input-icon" />
                 <input
+                  data-tip="Enter your school username"
                   id="username"
                   type="text"
                   value={username}
@@ -85,6 +90,7 @@ export default function Login({ onLogin }) {
                   onClick={() => setShowPassword(!showPassword)}
                   disabled={loading}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  data-tip={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -115,7 +121,7 @@ export default function Login({ onLogin }) {
         </div>
         <aside className="login-side">
           <div className="qr-section">
-            <div className="qr-code">
+            <div className="qr-code" data-tip="Scan with your phone camera">
               <img
                 src="/QR_ai_teaching_assistent.png"
                 alt="Scan to access AI Teaching Assistant"
@@ -150,6 +156,33 @@ export default function Login({ onLogin }) {
           </div>
         </aside>
       </div>
+      <Credits />
     </div>
+  );
+}
+
+export function Credits() {
+  return (
+    <footer className="credits">
+      <p className="quote credits-quote">“{QUOTE}”</p>
+      <div className="credits-dev">
+        <div className="credits-avatar" data-tip="Rudransh Pravin Salame · Class 5th C">RS</div>
+        <div>
+          <span className="credits-kicker"><Sparkles size={13} /> Designed &amp; developed by</span>
+          <strong className="credits-name">Rudransh Pravin Salame</strong>
+          <span>Class 5th C · St Paul School</span>
+          <span>For Science Exhibition</span>
+        </div>
+      </div>
+      <div className="credits-school">
+        <strong>St Paul School, Hudkeshwar, Nagpur</strong>
+        <span><MapPin size={14} /> Hudkeshwar Road, Nagpur, Maharashtra 440034</span>
+        <span><Award size={14} /> CBSE-affiliated senior secondary school · since 2005</span>
+      </div>
+      <p className="credits-copy">
+        © {new Date().getFullYear()} Rudransh Pravin Salame · AI Teaching Assistant · All rights reserved.
+        <span>Made with <Heart size={12} fill="currentColor" /> for the students and teachers of St Paul School.</span>
+      </p>
+    </footer>
   );
 }
