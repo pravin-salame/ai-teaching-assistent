@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AudioLines, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, Download, FileAudio, FileText, GraduationCap, Mic, Pause, Play, Plus, Scissors, Search, Send, ShieldCheck, Smartphone, Square, Users, X, LogOut, Bot, ChevronDown } from 'lucide-react';
+import { AudioLines, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, Download, FileAudio, FileText, GraduationCap, Mic, Pause, Play, Plus, Scissors, Search, Send, ShieldCheck, Smartphone, Square, Users, X, LogOut, ChevronDown } from 'lucide-react';
 import Login, { Credits, QUOTE } from './Login';
 
 const KEY = 'classflow-lessons-v1';
@@ -189,20 +189,43 @@ const guideTips = {
   'Academic reviewer': ['Lessons waiting for you have a violet badge.', '“Approve & publish” makes the lesson visible to students.', '“Request changes” sends it back without publishing.'],
   Student: ['Only approved lessons appear here — they are safe to revise from.', 'Search by subject or topic to find a lesson quickly.', 'Press “Start revision” and write down the key ideas.']
 };
+const funLines = ['Why was the math book sad? It had too many problems! 📘', 'Fun fact: an octopus has three hearts! 🐙', 'Brain break! Stretch your arms up high for 5 seconds 🙆', 'Why did the student eat the homework? The teacher said it was a piece of cake! 🍰', 'Fun fact: honey never spoils, even after 3,000 years! 🍯', 'Sip some water — a happy brain is a hydrated brain 💧', 'What do you call a sleeping dinosaur? A dino-snore! 🦕', 'Fun fact: a day on Venus is longer than its year! 🪐'];
+// Hand-drawn cartoon student (free, no library). girl = pigtails + ribbons, boy = short hair.
+function Kid({ girl }) {
+  const hair = '#3b2416', skin = '#f6c9a0', shirt = '#1fb46b';
+  return <svg viewBox="0 0 100 120" width="84" height="100" aria-hidden="true">
+    {girl && <><circle cx="19" cy="42" r="10" fill={hair}/><circle cx="81" cy="42" r="10" fill={hair}/><circle cx="25" cy="33" r="4" fill="#ff6fa8"/><circle cx="75" cy="33" r="4" fill="#ff6fa8"/></>}
+    <rect x="21" y="80" width="9" height="24" rx="4.5" fill={shirt}/><circle cx="25.5" cy="105" r="5" fill={skin}/>
+    <g className="kid-arm"><rect x="70" y="58" width="9" height="26" rx="4.5" fill={shirt}/><circle cx="74.5" cy="56" r="5.5" fill={skin}/></g>
+    <rect x="28" y="74" width="44" height="40" rx="15" fill={shirt}/><path d="M40 74 L50 86 L60 74Z" fill="#fff"/><rect x="44" y="66" width="12" height="10" fill={skin}/>
+    <circle cx="25" cy="48" r="5" fill={skin}/><circle cx="75" cy="48" r="5" fill={skin}/><circle cx="50" cy="46" r="26" fill={skin}/>
+    <path d={girl ? 'M23 46 Q22 16 50 15 Q78 16 77 46 Q74 30 62 26 Q52 34 36 28 Q27 33 23 46Z' : 'M24 40 Q26 16 50 16 Q74 16 76 40 Q70 29 60 27 Q52 33 40 28 Q30 31 24 40Z'} fill={hair}/>
+    <g className="kid-eyes"><ellipse cx="40" cy="48" rx="3.5" ry="4.5" fill="#263e60"/><ellipse cx="60" cy="48" rx="3.5" ry="4.5" fill="#263e60"/><circle cx="41.3" cy="46.3" r="1.2" fill="#fff"/><circle cx="61.3" cy="46.3" r="1.2" fill="#fff"/></g>
+    <ellipse cx="33" cy="57" rx="5" ry="3" fill="#ff9fb0" opacity=".7"/><ellipse cx="67" cy="57" rx="5" ry="3" fill="#ff9fb0" opacity=".7"/>
+    <path d="M42 58 Q50 66 58 58" stroke="#8a3b2e" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  </svg>;
+}
 function Assistant({ role }) {
   const tips = guideTips[role] || guideTips.Teacher;
   const [open, setOpen] = useState(true);
   const [i, setI] = useState(0);
   const [typing, setTyping] = useState(true);
+  const [fun, setFun] = useState('');
+  const [girl, setGirl] = useState(() => { try { return localStorage.getItem('classflow-buddy') !== 'boy'; } catch { return true; } });
+  const name = girl ? 'Riya' : 'Aarav';
   useEffect(() => { setI(0); setOpen(true); }, [role]);
   useEffect(() => { setTyping(true); const t = setTimeout(() => setTyping(false), 700); return () => clearTimeout(t); }, [i, role, open]);
-  return <div className="assistant">
-    {open && <div className="assistant-bubble" role="status">
-      <div className="assistant-head"><strong>AI Guide · {role}</strong><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></div>
+  // Drops in every 45s with a joke or fun fact while the tips bubble is closed; leaves after 8s.
+  useEffect(() => { if (open) return; const t = setInterval(() => setFun(funLines[Math.random() * funLines.length | 0]), 45000); return () => clearInterval(t); }, [open]);
+  useEffect(() => { if (!fun) return; const t = setTimeout(() => setFun(''), 8000); return () => clearTimeout(t); }, [fun]);
+  function switchBuddy() { setGirl(g => { try { localStorage.setItem('classflow-buddy', g ? 'boy' : 'girl'); } catch {} return !g; }); }
+  return <div className={`assistant ${fun ? 'waving' : ''}`}>
+    {open ? <div className="assistant-bubble" role="status">
+      <div className="assistant-head"><strong>{name} · your guide</strong><span><button data-tip={`Switch to ${girl ? 'Aarav' : 'Riya'}`} onClick={switchBuddy}>{girl ? '👦' : '👧'}</button><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></span></div>
       {typing ? <div className="assistant-typing"><i/><i/><i/></div> : <p key={i}>{tips[i % tips.length]}</p>}
       <div className="assistant-foot"><span>Tip {i % tips.length + 1} of {tips.length}</span><button data-tip="Show another tip" onClick={() => setI(n => n + 1)}>Next tip →</button></div>
-    </div>}
-    <button className="assistant-bot" aria-label={open ? 'Hide AI guide' : 'Show AI guide'} data-tip="Your AI guide — click for tips" onClick={() => setOpen(o => !o)}><Bot size={26}/></button>
+    </div> : fun && <div className="assistant-bubble fun" role="status" onClick={() => setFun('')}><p>{fun}</p></div>}
+    <button className="assistant-bot" aria-label={open ? `Hide ${name}` : `Show ${name}`} data-tip={`Hi, I'm ${name}! Click me for tips`} onClick={() => { setFun(''); setOpen(o => !o); }}><Kid girl={girl}/></button>
   </div>;
 }
 // One floating tooltip for every element with data-tip (works on inputs, never clipped by overflow).

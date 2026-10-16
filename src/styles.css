@@ -335,3 +335,17 @@ html{scroll-behavior:smooth}
 .role-switch-chevron{position:absolute;right:10px;pointer-events:none}
 @media(max-width:780px){.role-switch-label{display:none}.role-switch select{max-width:140px}}
 @media(max-width:440px){.role-switch select{max-width:115px;font-size:14px}}
+/* Cartoon student guide */
+.assistant-bot{width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 8px 12px #0c224433);animation:kid-enter .9s cubic-bezier(.34,1.56,.64,1) both,bot-bob 3s ease-in-out .9s infinite}
+.assistant-bot:hover{transform:scale(1.06)}
+.kid-eyes{transform-box:fill-box;transform-origin:center;animation:kid-blink 4s infinite}
+.kid-arm{transform-box:fill-box;transform-origin:50% 100%}
+.assistant-bot:hover .kid-arm,.assistant.waving .kid-arm{animation:kid-wave .5s ease-in-out 4}
+.assistant.waving .assistant-bot{animation:kid-hop .5s ease-in-out 2}
+.assistant-head span{display:flex;gap:4px;align-items:center}.assistant-head span button{font-size:16px;line-height:1}
+.assistant-bubble.fun{cursor:pointer;border-top-color:#f0a020}.assistant-bubble.fun p{margin:0}
+@keyframes kid-enter{from{opacity:0;transform:translateX(120px) rotate(12deg)}to{opacity:1;transform:none}}
+@keyframes kid-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes kid-wave{50%{transform:rotate(-18deg)}}
+@keyframes kid-hop{50%{transform:translateY(-14px)}}
+@media(max-width:780px){.assistant-bot svg{width:64px;height:76px}}
