@@ -350,3 +350,17 @@ html{scroll-behavior:smooth}
 @keyframes kid-hop{50%{transform:translateY(-14px)}}
 @media(max-width:780px){.assistant-bot svg{width:64px;height:76px}}
 .assistant-bot svg{animation:kid-enter .6s cubic-bezier(.34,1.56,.64,1) both}
+.credits-sub{display:block;margin:2px 0 4px;font:italic 500 16px Manrope,sans-serif;color:#d6e2f3}
+.credits-badge{display:inline-block!important;margin:0 0 8px!important;padding:4px 10px;border-radius:999px;background:#1fb46b26;border:1px solid #1fb46b66;color:#8ff0bf;font-size:12px;font-weight:700;letter-spacing:.4px}
+/* Credits: three titled columns */
+.credits{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.credits-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.credits-col+.credits-col{border-left:1px solid #ffffff1f;padding-left:28px}
+.credits-col h4{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8ff0bf}
+.credits-col>strong{color:#fff;font-size:17px}
+.credits-col p{margin:0;line-height:1.55}
+.credits-col span{display:flex;align-items:center;gap:6px}.credits-col svg{color:#7fb0ff;flex-shrink:0}
+.credits-col .credits-badge{align-self:flex-start;margin:8px 0 0!important}
+.credits-dev>div:last-child{display:flex;flex-direction:column;gap:2px}
+.credits-name{font-size:19px}
+@media(max-width:900px){.credits{grid-template-columns:1fr}.credits-col+.credits-col{border-left:0;padding-left:0;border-top:1px solid #ffffff1f;padding-top:16px}}

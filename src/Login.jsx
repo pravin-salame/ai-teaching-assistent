@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Mail, Eye, EyeOff, AlertCircle, MapPin, Award, Sparkles, Heart } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, AlertCircle, MapPin, Award, Heart } from 'lucide-react';
 
 export const QUOTE = 'Teach once, Learn anytime, Revise anywhere';
 
@@ -162,25 +162,35 @@ export default function Login({ onLogin }) {
 }
 
 export function Credits() {
+  const year = new Date().getFullYear();
   return (
     <footer className="credits">
       <p className="quote credits-quote">“{QUOTE}”</p>
-      <div className="credits-dev">
-        <div className="credits-avatar" data-tip="Rudransh Pravin Salame · Class 5th C">RS</div>
-        <div>
-          <span className="credits-kicker"><Sparkles size={13} /> Designed &amp; developed by</span>
-          <strong className="credits-name">Rudransh Pravin Salame (Guided by Parents)</strong>
-          <span>Class 5th C · St Paul School</span>
-          <span>For Science Exhibition</span>
+      <section className="credits-col">
+        <h4>About the project</h4>
+        <strong>AI Teaching Assistant</strong>
+        <p>Teachers record a lesson, the school reviews and approves it, and students revise it anytime from any device.</p>
+        <span className="credits-badge">🔬 Science Exhibition Project {year}</span>
+      </section>
+      <section className="credits-col">
+        <h4>Developer</h4>
+        <div className="credits-dev">
+          <div className="credits-avatar" data-tip="Rudransh Pravin Salame · Class 5th C">RS</div>
+          <div>
+            <strong className="credits-name">Rudransh Pravin Salame</strong>
+            <span>Student, Class 5th C</span>
+            <em className="credits-sub">Guided by teachers and parents</em>
+          </div>
         </div>
-      </div>
-      <div className="credits-school">
-        <strong>St Paul School, Hudkeshwar, Nagpur</strong>
+      </section>
+      <section className="credits-col">
+        <h4>Our school</h4>
+        <strong>St Paul School, Hudkeshwar</strong>
         <span><MapPin size={14} /> Hudkeshwar Road, Nagpur, Maharashtra 440034</span>
-        <span><Award size={14} /> CBSE-affiliated senior secondary school · since 2005</span>
-      </div>
+        <span><Award size={14} /> CBSE-affiliated · since 2005</span>
+      </section>
       <p className="credits-copy">
-        © {new Date().getFullYear()} Rudransh Pravin Salame · AI Teaching Assistant · All rights reserved.
+        © {year} Rudransh Pravin Salame · All rights reserved.
         <span>Made with <Heart size={12} fill="currentColor" /> for the students and teachers of St Paul School.</span>
       </p>
     </footer>
