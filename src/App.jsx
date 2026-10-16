@@ -212,7 +212,7 @@ function Assistant({ role }) {
   const [typing, setTyping] = useState(true);
   const [fun, setFun] = useState('');
   const [girl, setGirl] = useState(() => { try { return localStorage.getItem('classflow-buddy') !== 'boy'; } catch { return true; } });
-  const name = girl ? 'Riya' : 'Aarav';
+  const name = girl ? 'Vaidehi' : 'Rudransh';
   useEffect(() => { setI(0); setOpen(true); }, [role]);
   useEffect(() => { setTyping(true); const t = setTimeout(() => setTyping(false), 700); return () => clearTimeout(t); }, [i, role, open]);
   // Drops in every 45s with a joke or fun fact while the tips bubble is closed; leaves after 8s.
@@ -221,7 +221,7 @@ function Assistant({ role }) {
   function switchBuddy() { setGirl(g => { try { localStorage.setItem('classflow-buddy', g ? 'boy' : 'girl'); } catch {} return !g; }); }
   return <div className={`assistant ${fun ? 'waving' : ''}`}>
     {open ? <div className="assistant-bubble" role="status">
-      <div className="assistant-head"><strong>{name} · your guide</strong><span><button data-tip={`Switch to ${girl ? 'Aarav' : 'Riya'}`} onClick={switchBuddy}>{girl ? '👦' : '👧'}</button><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></span></div>
+      <div className="assistant-head"><strong>{name} · your guide</strong><span><button data-tip={`Switch to ${girl ? 'Rudransh' : 'Vaidehi'}`} onClick={switchBuddy}>{girl ? '👦' : '👧'}</button><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></span></div>
       {typing ? <div className="assistant-typing"><i/><i/><i/></div> : <p key={i}>{tips[i % tips.length]}</p>}
       <div className="assistant-foot"><span>Tip {i % tips.length + 1} of {tips.length}</span><button data-tip="Show another tip" onClick={() => setI(n => n + 1)}>Next tip →</button></div>
     </div> : fun && <div className="assistant-bubble fun" role="status" onClick={() => setFun('')}><p>{fun}</p></div>}
