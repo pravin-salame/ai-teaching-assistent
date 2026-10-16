@@ -169,7 +169,7 @@ export function Credits() {
         <div className="credits-avatar" data-tip="Rudransh Pravin Salame · Class 5th C">RS</div>
         <div>
           <span className="credits-kicker"><Sparkles size={13} /> Designed &amp; developed by</span>
-          <strong className="credits-name">Rudransh Pravin Salame</strong>
+          <strong className="credits-name">Rudransh Pravin Salame (Guided by Parents)</strong>
           <span>Class 5th C · St Paul School</span>
           <span>For Science Exhibition</span>
         </div>
