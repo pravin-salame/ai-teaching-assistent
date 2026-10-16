@@ -349,3 +349,4 @@ html{scroll-behavior:smooth}
 @keyframes kid-wave{50%{transform:rotate(-18deg)}}
 @keyframes kid-hop{50%{transform:translateY(-14px)}}
 @media(max-width:780px){.assistant-bot svg{width:64px;height:76px}}
+.assistant-bot svg{animation:kid-enter .6s cubic-bezier(.34,1.56,.64,1) both}

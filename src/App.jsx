@@ -211,21 +211,22 @@ function Assistant({ role }) {
   const [i, setI] = useState(0);
   const [typing, setTyping] = useState(true);
   const [fun, setFun] = useState('');
-  const [girl, setGirl] = useState(() => { try { return localStorage.getItem('classflow-buddy') !== 'boy'; } catch { return true; } });
+  // The girl and boy take turns: random first, then swap on every module (role) change and every drop-in.
+  const [turn, setTurn] = useState(() => Math.random() * 2 | 0);
+  const girl = turn % 2 === 0;
   const name = girl ? 'Vaidehi' : 'Rudransh';
-  useEffect(() => { setI(0); setOpen(true); }, [role]);
+  useEffect(() => { setI(0); setOpen(true); setTurn(t => t + 1); }, [role]);
   useEffect(() => { setTyping(true); const t = setTimeout(() => setTyping(false), 700); return () => clearTimeout(t); }, [i, role, open]);
   // Drops in every 45s with a joke or fun fact while the tips bubble is closed; leaves after 8s.
-  useEffect(() => { if (open) return; const t = setInterval(() => setFun(funLines[Math.random() * funLines.length | 0]), 45000); return () => clearInterval(t); }, [open]);
+  useEffect(() => { if (open) return; const t = setInterval(() => { setTurn(t => t + 1); setFun(funLines[Math.random() * funLines.length | 0]); }, 45000); return () => clearInterval(t); }, [open]);
   useEffect(() => { if (!fun) return; const t = setTimeout(() => setFun(''), 8000); return () => clearTimeout(t); }, [fun]);
-  function switchBuddy() { setGirl(g => { try { localStorage.setItem('classflow-buddy', g ? 'boy' : 'girl'); } catch {} return !g; }); }
   return <div className={`assistant ${fun ? 'waving' : ''}`}>
     {open ? <div className="assistant-bubble" role="status">
-      <div className="assistant-head"><strong>{name} · your guide</strong><span><button data-tip={`Switch to ${girl ? 'Rudransh' : 'Vaidehi'}`} onClick={switchBuddy}>{girl ? '👦' : '👧'}</button><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></span></div>
+      <div className="assistant-head"><strong>{name} · your guide</strong><button aria-label="Close guide" data-tip="Close guide" onClick={() => setOpen(false)}><X size={14}/></button></div>
       {typing ? <div className="assistant-typing"><i/><i/><i/></div> : <p key={i}>{tips[i % tips.length]}</p>}
       <div className="assistant-foot"><span>Tip {i % tips.length + 1} of {tips.length}</span><button data-tip="Show another tip" onClick={() => setI(n => n + 1)}>Next tip →</button></div>
     </div> : fun && <div className="assistant-bubble fun" role="status" onClick={() => setFun('')}><p>{fun}</p></div>}
-    <button className="assistant-bot" aria-label={open ? `Hide ${name}` : `Show ${name}`} data-tip={`Hi, I'm ${name}! Click me for tips`} onClick={() => { setFun(''); setOpen(o => !o); }}><Kid girl={girl}/></button>
+    <button className="assistant-bot" aria-label={open ? `Hide ${name}` : `Show ${name}`} data-tip={`Hi, I'm ${name}! Click me for tips`} onClick={() => { setFun(''); setOpen(o => !o); }}><Kid key={turn} girl={girl}/></button>
   </div>;
 }
 // One floating tooltip for every element with data-tip (works on inputs, never clipped by overflow).
